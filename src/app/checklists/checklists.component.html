@@ -7,6 +7,7 @@
         <checklist-command-bar
           [hasFiles]="files?.length !== 0"
           [fileIsOpen]="selectedFile !== undefined"
+          [downloadFormats]="_allFormats() ? _allOutputFormats : _primaryOutputFormats"
           (newFile)="onNewFile($event)"
           (openFile)="onOpenFile()"
           (uploadFile)="onUploadFile()"
@@ -20,7 +21,11 @@
           [fileNames]="files || []"
           [style.display]="showFilePicker ? '' : 'none'"
         />
-        <checklist-file-upload [style.display]="showFileUpload ? '' : 'none'" (fileUploaded)="onFileUploaded($event)" />
+        <checklist-file-upload
+          [acceptExtensions]="_allFormats() ? _allInputExtensions : _primaryInputAccept"
+          [style.display]="showFileUpload ? '' : 'none'"
+          (fileUploaded)="onFileUploaded($event)"
+        />
       }
       <checklist-tree-bar [tree]="tree" />
     </div>

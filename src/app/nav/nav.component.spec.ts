@@ -48,7 +48,7 @@ describe('NavComponent', () => {
     const heading = screen.getByRole('heading');
 
     expect(heading).toBeVisible();
-    expect(heading).toHaveTextContent(/EFIS Editor/);
+    expect(heading).toHaveTextContent(/Checklist Converter/);
   });
 
   it('should display title if set', async () => {
@@ -58,7 +58,7 @@ describe('NavComponent', () => {
 
     const heading = screen.getByRole('heading');
 
-    expect(heading).toHaveTextContent(/EFIS Editor.*My route title/);
+    expect(heading).toHaveTextContent(/Checklist Converter.*My route title/);
   });
 
   it('should display filename and title if set', async () => {
@@ -69,7 +69,7 @@ describe('NavComponent', () => {
 
     const heading = screen.getByRole('heading');
 
-    expect(heading).toHaveTextContent(/EFIS Editor.*My route title.*My filename/);
+    expect(heading).toHaveTextContent(/Checklist Converter.*My route title.*My filename/);
   });
 
   it('should update signal when a rename happens', async () => {

@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
 import type { ChecklistsComponent } from './checklists/checklists.component';
+import { ConvertComponent } from './convert/convert.component';
 import { WelcomeComponent } from './welcome/welcome.component';
 
 export const ROUTES: Routes = [
-  { path: '', component: WelcomeComponent },
+  { path: '', component: ConvertComponent },
+  { path: 'welcome', component: WelcomeComponent },
   {
     path: 'checklists',
     loadComponent: async () => import('./checklists/checklists.component').then((m) => m.ChecklistsComponent),

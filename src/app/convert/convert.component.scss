@@ -1,0 +1,302 @@
+:host {
+  display: block;
+}
+
+.convert {
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  color: #f7f4ff;
+}
+
+.intro h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.intro p,
+.drop-hint,
+.summary-head p,
+.caution {
+  margin: 0;
+  color: #d5d0e4;
+  line-height: 1.5;
+}
+
+.direction {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.direction label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid #5c5670;
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  background: #221f2b;
+  cursor: pointer;
+}
+
+.direction label:has(input:checked) {
+  background: #d3bbff;
+  color: #250059;
+  border-color: #d3bbff;
+}
+
+.direction input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #250059;
+}
+
+.direction input:focus-visible {
+  outline: 2px solid #f7edff;
+  outline-offset: 3px;
+}
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 9.5rem;
+  padding: 1.5rem;
+  border: 1px dashed #8d87a3;
+  border-radius: 1rem;
+  background: #221f2b;
+  text-align: center;
+}
+
+.drop.dragover {
+  border-style: solid;
+  border-color: #d3bbff;
+  background: #2c2640;
+}
+
+.picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  max-width: 100%;
+}
+
+.chosen {
+  color: #d5d0e4;
+  overflow-wrap: anywhere;
+}
+
+.drop input {
+  width: 8.25rem;
+  color: transparent;
+  font-size: 0;
+}
+
+.drop input::file-selector-button,
+.drop input::-webkit-file-upload-button {
+  margin-right: 0;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  background: #d3bbff;
+  color: #250059;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.drop input:focus-visible {
+  outline: 2px solid #f7edff;
+  outline-offset: 3px;
+}
+
+.drop-title {
+  font-size: 1.15rem;
+}
+
+.error {
+  margin: 1rem 0 0;
+  color: #ffd8e4;
+}
+
+.summary {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: #2a2636;
+}
+
+.summary-head h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.stats div {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #1b1824;
+}
+
+.stats dt {
+  color: #d5d0e4;
+  font-size: 0.85rem;
+}
+
+.stats dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.5rem;
+}
+
+.notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.notes li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  line-height: 1.45;
+}
+
+.tag {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  background: #d3bbff;
+  color: #250059;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.notes li.watch .tag {
+  background: #f7edff;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.actions button {
+  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.actions button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.primary {
+  border: 0;
+  background: #d3bbff;
+  color: #250059;
+}
+
+.secondary {
+  border: 1px solid #d3bbff;
+  background: transparent;
+  color: #f7edff;
+}
+
+.actions button:focus-visible {
+  outline: 2px solid #f7edff;
+  outline-offset: 3px;
+}
+
+.caution {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.edit {
+  margin-top: 2.5rem;
+}
+
+.edit h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.edit p {
+  margin: 0;
+  color: #d5d0e4;
+  line-height: 1.5;
+}
+
+.edit .actions {
+  margin-top: 1rem;
+}
+
+.edit .actions a.primary,
+.edit .actions a.secondary {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.edit .actions a.primary,
+.edit .actions a.primary:link,
+.edit .actions a.primary:visited {
+  border: 0;
+  background: #d3bbff;
+  color: #250059;
+}
+
+.edit .actions a.secondary,
+.edit .actions a.secondary:link,
+.edit .actions a.secondary:visited {
+  border: 1px solid #d3bbff;
+  background: transparent;
+  color: #f7edff;
+}
+
+.edit .actions a:focus-visible {
+  outline: 2px solid #f7edff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 36rem) {
+  .direction,
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    display: grid;
+  }
+}

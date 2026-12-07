@@ -3,7 +3,7 @@
     <mat-icon>menu</mat-icon>
   </button>
   <div class="title" role="heading" aria-level="1">
-    <span class="main-title">EFIS Editor</span>
+    <span class="main-title">Checklist Converter</span>
     @if (navData.routeTitle()) {
       <span class="route-title"> &gt; {{ navData.routeTitle() }}</span>
     }
@@ -53,9 +53,10 @@
 <mat-sidenav-container class="sidenav-container" hasBackdrop>
   <mat-sidenav #sidenav mode="over" role="navigation" class="sidenav">
     <mat-nav-list>
-      <a mat-list-item routerLink="/checklists">Checklist Editor</a>
+      <a mat-list-item routerLink="/">Convert</a>
+      <a mat-list-item routerLink="/checklists">Editor</a>
+      <a mat-list-item routerLink="/welcome">More formats</a>
       <hr />
-      <a mat-list-item routerLink="/">Introduction</a>
       <a mat-list-item tabindex="0" (click)="showAbout()" (keydown.enter)="showAbout()">About</a>
     </mat-nav-list>
   </mat-sidenav>

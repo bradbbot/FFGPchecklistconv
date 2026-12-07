@@ -1,0 +1,97 @@
+<section class="convert" [attr.aria-busy]="busy()">
+  <header class="intro">
+    <h1>Convert a checklist</h1>
+    <p>Garmin Pilot and ForeFlight, both ways. Each step is copied as it was written.</p>
+  </header>
+
+  <div class="direction" role="radiogroup" aria-label="Output format">
+    <label>
+      <input
+        type="radio"
+        name="direction"
+        value="to-foreflight"
+        [checked]="direction() === 'to-foreflight'"
+        (change)="setDirection('to-foreflight')"
+      />
+      <span>ForeFlight</span>
+    </label>
+    <label>
+      <input
+        type="radio"
+        name="direction"
+        value="to-garmin-pilot"
+        [checked]="direction() === 'to-garmin-pilot'"
+        (change)="setDirection('to-garmin-pilot')"
+      />
+      <span>Garmin Pilot</span>
+    </label>
+  </div>
+
+  <div
+    class="drop"
+    [class.dragover]="dragOver()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+  >
+    <span class="drop-title">Drop a checklist here</span>
+    <span class="drop-hint">.gplt or .fmd. The output format is selected from the file, and you can switch it.</span>
+    <div class="picker">
+      <input type="file" accept=".gplt,.fmd" aria-label="Checklist file" (change)="onFileInput($event)" />
+      <span class="chosen">{{ loadedName() ?? 'No file chosen' }}</span>
+    </div>
+  </div>
+
+  <section class="edit">
+    <h2>Edit a checklist</h2>
+    <p>Write a Garmin Pilot or ForeFlight checklist here, then download it. Files stay in this browser until you do.</p>
+    <div class="actions">
+      <a class="primary" routerLink="/checklists" [queryParams]="{ new: '1' }">New checklist</a>
+      <a class="secondary" routerLink="/checklists">Open the editor</a>
+    </div>
+  </section>
+
+  @if (errorMessage()) {
+    <p class="error" role="alert">{{ errorMessage() }}</p>
+  }
+
+  @if (plan(); as current) {
+    <section class="summary" aria-live="polite" aria-label="Conversion summary">
+      <div class="summary-head">
+        <h2>{{ loadedName() }}</h2>
+        <p>Ready for {{ outputLabel() }}</p>
+      </div>
+      <dl class="stats">
+        <div>
+          <dt>Groups</dt>
+          <dd>{{ current.stats.groups }}</dd>
+        </div>
+        <div>
+          <dt>Checklists</dt>
+          <dd>{{ current.stats.checklists }}</dd>
+        </div>
+        <div>
+          <dt>Items</dt>
+          <dd>{{ current.stats.items }}</dd>
+        </div>
+      </dl>
+      <ul class="notes">
+        @for (note of current.notes; track note.text) {
+          <li [class.watch]="note.tone === 'watch'">
+            <span class="tag">{{ note.tone === 'watch' ? 'Check' : 'Applied' }}</span>
+            <span>{{ note.text }}</span>
+          </li>
+        }
+      </ul>
+      <div class="actions">
+        <button type="button" class="primary" [disabled]="busy()" (click)="download()">
+          Download {{ outputLabel() }}
+        </button>
+        <button type="button" class="secondary" [disabled]="busy()" (click)="review()">Review in the editor</button>
+      </div>
+      <p class="caution">
+        Open the converted file in ForeFlight or Garmin Pilot and read it before you use it in the airplane.
+      </p>
+    </section>
+  }
+</section>

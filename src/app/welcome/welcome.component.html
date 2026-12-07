@@ -38,7 +38,7 @@
         <p>Not all avionics systems support all the features of this editor.</p>
       </mat-card-content>
       <mat-card-actions>
-        <button mat-button routerLink="/checklists">Go to checklist editor</button>
+        <button mat-button routerLink="/checklists" [queryParams]="{ formats: 'all' }">Go to checklist editor</button>
       </mat-card-actions>
     </mat-card>
   </div>

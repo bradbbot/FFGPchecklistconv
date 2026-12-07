@@ -8,7 +8,7 @@ import { DeleteDialogComponent } from '../dialogs/delete-dialog/delete-dialog.co
 import { TitleDialogComponent } from '../dialogs/title-dialog/title-dialog.component';
 
 import { FormatId } from '../../../model/formats/format-id';
-import { FORMAT_REGISTRY } from '../../../model/formats/format-registry';
+import { primaryOutputFormats } from '../../../model/formats/primary-formats';
 
 @Component({
   selector: 'checklist-command-bar',
@@ -19,7 +19,7 @@ import { FORMAT_REGISTRY } from '../../../model/formats/format-registry';
 })
 export class ChecklistCommandBarComponent {
   protected readonly _formatIdPdf = FormatId.PDF;
-  readonly downloadFormats = FORMAT_REGISTRY.getSupportedOutputFormats();
+  readonly downloadFormats = input(primaryOutputFormats());
 
   readonly hasFiles = input.required<boolean>();
   readonly fileIsOpen = input.required<boolean>();

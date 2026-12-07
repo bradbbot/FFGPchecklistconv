@@ -17,13 +17,13 @@ describe('AppComponent', () => {
     const app = fixture.componentInstance;
 
     expect(app).toBeTruthy();
-    expect(app.title).toEqual('EFIS Editor');
+    expect(app.title).toEqual('Checklist Converter');
   });
 
   it('should render the title', () => {
     const toolbar = screen.getByRole('toolbar');
 
     expect(toolbar).toBeVisible();
-    expect(within(toolbar).getByRole('heading', { name: 'EFIS Editor' })).toBeVisible();
+    expect(within(toolbar).getByRole('heading', { name: 'Checklist Converter' })).toBeVisible();
   });
 });
