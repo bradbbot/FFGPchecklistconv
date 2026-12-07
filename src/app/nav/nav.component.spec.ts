@@ -48,7 +48,7 @@ describe('NavComponent', () => {
     const heading = screen.getByRole('heading');
 
     expect(heading).toBeVisible();
-    expect(heading).toHaveTextContent(/Checklist Editor\/Convertor for Garmin Pilot and Foreflight/);
+    expect(heading).toHaveTextContent(/Checklist Editor\/Converter for Garmin Pilot and Foreflight/);
   });
 
   it('should display title if set', async () => {
@@ -58,7 +58,7 @@ describe('NavComponent', () => {
 
     const heading = screen.getByRole('heading');
 
-    expect(heading).toHaveTextContent(/Checklist Editor\/Convertor for Garmin Pilot and Foreflight.*My route title/);
+    expect(heading).toHaveTextContent(/Checklist Editor\/Converter for Garmin Pilot and Foreflight.*My route title/);
   });
 
   it('should display filename and title if set', async () => {
@@ -70,7 +70,7 @@ describe('NavComponent', () => {
     const heading = screen.getByRole('heading');
 
     expect(heading).toHaveTextContent(
-      /Checklist Editor\/Convertor for Garmin Pilot and Foreflight.*My route title.*My filename/,
+      /Checklist Editor\/Converter for Garmin Pilot and Foreflight.*My route title.*My filename/,
     );
   });
 
