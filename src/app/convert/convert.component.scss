@@ -1,3 +1,6 @@
+@use '@angular/material' as mat;
+@use '../../theme' as theme;
+
 :host {
   display: block;
 }
@@ -290,6 +293,57 @@
   outline-offset: 3px;
 }
 
+.notices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.callout {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  line-height: 1.45;
+}
+
+.callout p {
+  margin: 0 0 0.45rem;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.callout a:link,
+.callout a:visited {
+  color: inherit;
+}
+
+.danger {
+  background: mat.get-theme-color(theme.$efis-editor-theme, error-container);
+  color: mat.get-theme-color(theme.$efis-editor-theme, on-error-container);
+}
+
+.important {
+  background: mat.get-theme-color(theme.$efis-editor-theme, tertiary-container);
+  color: mat.get-theme-color(theme.$efis-editor-theme, on-tertiary-container);
+}
+
+.callout-title {
+  flex: 0 0 6.5rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.skull-icon {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
 @media (max-width: 36rem) {
   .direction,
   .actions {
@@ -298,5 +352,14 @@
 
   .actions {
     display: grid;
+  }
+
+  .callout {
+    flex-direction: column;
+  }
+
+  .callout-title {
+    flex-basis: auto;
+    text-align: start;
   }
 }

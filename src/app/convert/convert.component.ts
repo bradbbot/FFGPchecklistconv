@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal, Signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, ROUTER_OUTLET_DATA, RouterLink } from '@angular/router';
 import { saveAs } from 'file-saver';
 import { ChecklistFile, ChecklistFileMetadata } from '../../../gen/ts/checklist';
@@ -8,6 +9,7 @@ import { FormatError } from '../../model/formats/error';
 import { FormatId } from '../../model/formats/format-id';
 import { parseChecklistFile, serializeChecklistFile } from '../../model/formats/format-registry';
 import { ChecklistStorage } from '../../model/storage/checklist-storage';
+import { DriveSyncState, GoogleDriveStorage } from '../../model/storage/gdrive';
 import { NavData } from '../nav/nav-data';
 
 @Component({
@@ -20,6 +22,7 @@ import { NavData } from '../nav/nav-data';
 export class ConvertComponent {
   private readonly _router = inject(Router);
   private readonly _store = inject(ChecklistStorage);
+  private readonly _gdriveState = toSignal(inject(GoogleDriveStorage).getState());
   private readonly _navData = inject<Signal<NavData>>(ROUTER_OUTLET_DATA);
   private readonly _source = signal<ChecklistFile | undefined>(undefined);
 
@@ -33,6 +36,7 @@ export class ConvertComponent {
   readonly outputLabel = computed(() =>
     this.direction() === 'to-foreflight' ? 'ForeFlight .fmd' : 'Garmin Pilot .gplt',
   );
+  readonly showStorageWarning = computed(() => this._gdriveState() === DriveSyncState.DISCONNECTED);
 
   constructor() {
     this._navData().routeTitle.set(undefined);

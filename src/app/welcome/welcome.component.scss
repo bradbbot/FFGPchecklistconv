@@ -2,7 +2,17 @@
 @use '../../theme' as theme;
 
 .container {
-  padding: 20px;
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  line-height: 1.5;
+}
+
+.container h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  font-weight: 500;
 }
 
 .filetypes {

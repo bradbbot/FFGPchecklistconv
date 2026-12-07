@@ -1,7 +1,7 @@
 {
-  "name": "Checklist Converter",
-  "short_name": "Checklists",
-  "description": "Convert Garmin Pilot and ForeFlight checklists, then review them in the editor",
+  "name": "Checklist Editor/Convertor for Garmin Pilot and Foreflight",
+  "short_name": "GP/FF Checklists",
+  "description": "Edit and convert Garmin Pilot and ForeFlight checklists",
   "categories": ["productivity", "travel"],
   "id": "./",
   "scope": "./",

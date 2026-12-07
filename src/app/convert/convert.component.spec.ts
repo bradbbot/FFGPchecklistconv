@@ -21,6 +21,8 @@ describe('ConvertComponent', () => {
     expect(screen.getByLabelText('Checklist file')).toBeVisible();
     expect(screen.getByRole('link', { name: 'New checklist' })).toBeVisible();
     expect(screen.getByRole('link', { name: 'Open the editor' })).toBeVisible();
+    expect(screen.getByText('I am in no way affiliated with Garmin or ForeFlight.')).toBeVisible();
+    expect(screen.getByText(/serious injury or death/)).toBeVisible();
   });
 
   it('summarizes a ForeFlight checklist for Garmin Pilot', async () => {
