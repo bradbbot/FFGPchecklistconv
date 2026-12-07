@@ -26,7 +26,7 @@ export class ConvertComponent {
   private readonly _navData = inject<Signal<NavData>>(ROUTER_OUTLET_DATA);
   private readonly _source = signal<ChecklistFile | undefined>(undefined);
 
-  readonly direction = signal<ConversionDirection>('to-foreflight');
+  private readonly _direction = signal<ConversionDirection>('to-foreflight');
   readonly loadedName = signal<string | undefined>(undefined);
   readonly plan = signal<ConversionPlan | undefined>(undefined);
   readonly errorMessage = signal<string | undefined>(undefined);
@@ -34,18 +34,16 @@ export class ConvertComponent {
   readonly dragOver = signal(false);
 
   readonly outputLabel = computed(() =>
-    this.direction() === 'to-foreflight' ? 'ForeFlight .fmd' : 'Garmin Pilot .gplt',
+    this._direction() === 'to-foreflight' ? 'ForeFlight .fmd' : 'Garmin Pilot .gplt',
+  );
+  readonly routeSentence = computed(() =>
+    this._direction() === 'to-foreflight' ? 'Garmin Pilot file to ForeFlight.' : 'ForeFlight file to Garmin Pilot.',
   );
   readonly showStorageWarning = computed(() => this._gdriveState() === DriveSyncState.DISCONNECTED);
 
   constructor() {
     this._navData().routeTitle.set(undefined);
     this._navData().fileName.set(undefined);
-  }
-
-  setDirection(direction: ConversionDirection): void {
-    this.direction.set(direction);
-    this._refreshPlan();
   }
 
   onDragOver(event: DragEvent): void {
@@ -119,7 +117,7 @@ export class ConvertComponent {
       return;
     }
 
-    this.direction.set(extension === '.gplt' ? 'to-foreflight' : 'to-garmin-pilot');
+    this._direction.set(extension === '.gplt' ? 'to-foreflight' : 'to-garmin-pilot');
     this.busy.set(true);
     this.errorMessage.set(undefined);
     this.loadedName.set(file.name);
@@ -151,10 +149,10 @@ export class ConvertComponent {
       this.plan.set(undefined);
       return;
     }
-    this.plan.set(buildConversionPlan(source, this.direction()));
+    this.plan.set(buildConversionPlan(source, this._direction()));
   }
 
   private _targetFormat(): FormatId {
-    return this.direction() === 'to-foreflight' ? FormatId.FOREFLIGHT : FormatId.GARMIN_PILOT;
+    return this._direction() === 'to-foreflight' ? FormatId.FOREFLIGHT : FormatId.GARMIN_PILOT;
   }
 }

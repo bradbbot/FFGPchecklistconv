@@ -21,10 +21,10 @@ describe('ConvertComponent', () => {
     component = fixture.componentInstance;
   });
 
-  it('offers both output formats and a file picker', () => {
+  it('offers a file picker and lets the file choose the direction', () => {
     expect(screen.getByRole('heading', { name: 'Convert a checklist' })).toBeVisible();
-    expect(screen.getByRole('radio', { name: 'ForeFlight' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Garmin Pilot' })).toBeVisible();
+    expect(screen.queryByRole('radio')).toBeNull();
+    expect(screen.getByText('.gplt becomes ForeFlight. .fmd becomes Garmin Pilot.')).toBeVisible();
     expect(screen.getByLabelText('Checklist file')).toBeVisible();
     expect(screen.getByRole('link', { name: 'New checklist' })).toBeVisible();
     expect(screen.getByRole('link', { name: 'Open the editor' })).toBeVisible();
@@ -39,8 +39,7 @@ describe('ConvertComponent', () => {
     await user.upload(screen.getByLabelText('Checklist file'), file);
 
     await expect(screen.findByRole('heading', { name: 'test-foreflight.fmd' })).resolves.toBeVisible();
-    expect(screen.getByRole('radio', { name: 'Garmin Pilot' })).toBeChecked();
-    expect(screen.getByText('Ready for Garmin Pilot .gplt')).toBeVisible();
+    expect(screen.getByText('ForeFlight file to Garmin Pilot.')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Download Garmin Pilot .gplt' })).toBeVisible();
     expect(screen.getByRole('button', { name: 'Review in the editor' })).toBeVisible();
   });
@@ -62,15 +61,6 @@ describe('ConvertComponent', () => {
     await expect(screen.findByRole('alert')).resolves.toHaveTextContent('Use a .gplt or .fmd file.');
   });
 
-  it('switches the output after a file is loaded', async () => {
-    const user = userEvent.setup();
-    await uploadForeFlight();
-
-    await user.click(screen.getByRole('radio', { name: 'ForeFlight' }));
-
-    expect(screen.getByText('Ready for ForeFlight .fmd')).toBeVisible();
-  });
-
   it('selects ForeFlight when a Garmin Pilot file is dropped', async () => {
     const file = await loadFile('/src/model/formats/test-garmin-pilot.gplt', 'test-garmin-pilot.gplt');
     const zone = dropZone();
@@ -90,8 +80,7 @@ describe('ConvertComponent', () => {
     zone.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
 
     await expect(screen.findByRole('heading', { name: 'test-garmin-pilot.gplt' })).resolves.toBeVisible();
-    expect(screen.getByRole('radio', { name: 'ForeFlight' })).toBeChecked();
-    expect(screen.getByText('Ready for ForeFlight .fmd')).toBeVisible();
+    expect(screen.getByText('Garmin Pilot file to ForeFlight.')).toBeVisible();
   });
 
   it('ignores a drop that has no file', () => {
