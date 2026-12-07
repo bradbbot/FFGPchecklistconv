@@ -1,0 +1,122 @@
+---
+description: Install, build, lint, and test commands for autonomous work on the checklist converter
+alwaysApply: true
+---
+
+# Autonomous workflow
+
+This repo is an Angular app that converts Garmin Pilot checklists (`.gplt`) and ForeFlight checklists (`.fmd`). Cloud Agents must install, build, lint, and test without manual steps.
+
+## Toolchain
+
+- Node.js and npm: version in `.nvmrc` (currently 26.3.1). Angular's engines also accept Node `^22.22.3` or `^24.15.0`, but CI and this environment pin `.nvmrc`.
+- Protocol compiler: `protoc` 29.3 on `/usr/local/bin/protoc`, including well-known types under `/usr/local/include`. `npm run genproto` calls `npx protoc`, which resolves `node_modules/.bin/protoc`.
+- Browsers: Playwright Chromium and Firefox. `npm run test:headless` uses the `browsers` configuration (both). `npm run test:quick` and `npm run test:coverage` use Chromium only.
+- Package manager: npm, from `package-lock.json`. Use `npm ci`, not `npm install`, unless you are intentionally updating the lockfile.
+
+Login shells prepend the pinned Node via `/etc/profile.d/cursor-node.sh` after install. If `node -v` does not match `.nvmrc`, prepend it before any npm command:
+
+```bash
+export PATH="$HOME/.nvm/versions/node/$(tr -d '[:space:]' < .nvmrc)/bin:$PATH"
+```
+
+## Install
+
+From the repository root:
+
+```bash
+bash .cursor/cloud-agent-install.sh
+```
+
+The script is idempotent. It installs the pinned Node, protoc 29.3, `npm ci`, generated protobuf TypeScript (`gen/ts/`), a dummy dev Google Drive client id (`src/environments/dev-keys.ts`), and Playwright Chromium and Firefox with their system libraries.
+
+Re-run it when `package.json` or `package-lock.json` changes. Re-run `npm run genproto` when any `src/model/proto/*.proto` file changes. `gen/` and `src/environments/dev-keys.ts` are gitignored and must exist before build or test.
+
+## Build
+
+```bash
+npm run build
+```
+
+Production base-href build used by GitHub Pages:
+
+```bash
+npm run build:prod
+```
+
+## Lint
+
+```bash
+npm run lint
+```
+
+## Tests
+
+Leave `CHROME_BIN` unset. Angular applies that variable as the Playwright executable for every browser, including Firefox.
+
+Full suite (Chromium and Firefox):
+
+```bash
+env -u CHROME_BIN npm run test:headless
+```
+
+One spec file:
+
+```bash
+env -u CHROME_BIN npm run test:headless -- --include src/model/formats/garmin-pilot-format.spec.ts
+```
+
+Related checklist conversion specs:
+
+- `src/model/formats/garmin-pilot-format.spec.ts`
+- `src/model/formats/foreflight-format.spec.ts`
+
+Chromium-only quick run:
+
+```bash
+env -u CHROME_BIN npm run test:quick
+```
+
+Coverage (Chromium only; thresholds live in `angular.json`):
+
+```bash
+env -u CHROME_BIN npm run test:coverage
+```
+
+Do not use `npm run test` (watch mode) or invoke Vitest directly.
+
+## Dev server
+
+`start` in `.cursor/environment.json` serves the app on port 4200:
+
+```bash
+export PATH="$HOME/.nvm/versions/node/$(tr -d '[:space:]' < .nvmrc)/bin:$PATH"
+export PORT=4200
+if curl -fsS -o /dev/null --max-time 2 http://127.0.0.1:4200/; then
+  echo "Angular dev server already listening on port 4200"
+  exit 0
+fi
+exec npm start -- --host 0.0.0.0 --port 4200
+```
+
+`ng serve` treats `PORT` as the listen port when it is set. The start command sets `PORT=4200` so the forwarded port matches. Open `http://127.0.0.1:4200`.
+
+## Environment variables
+
+No secrets are required to install, build, lint, or test.
+
+| Name | Purpose |
+| --- | --- |
+| `PORT` | Listen port for `ng serve` when set (overrides `--port`). The start command sets it to `4200`. `server.ts` also reads `PORT` for the optional SSR server and defaults to `4000`. |
+| `CHROME_BIN` | Must be unset for unit tests. When set, Angular uses it as the executable for every Playwright browser. |
+| `NVM_DIR` | nvm install directory. The install script defaults it to `$HOME/.nvm`. |
+| `DEBIAN_FRONTEND` | The install script sets `noninteractive` so Playwright's apt packages do not prompt. |
+
+Google Drive sync in local dev reads `GDRIVE_CLIENT_ID` from gitignored `src/environments/dev-keys.ts`, not from an environment variable. `npm run genkeys` writes a dummy value so the app compiles. Replacing that dummy is optional and only needed to exercise Drive sync. Do not commit `dev-keys.ts`.
+
+## Verification before finishing a task
+
+1. Run `npm run lint` and fix every failure.
+2. Run `npm run build` and fix every failure.
+3. Run the tests that cover the change. For checklist conversion, include the Garmin Pilot and ForeFlight format specs. Run `npm run test:headless` when the change is shared, structural, or you are not sure of the blast radius.
+4. Do not finish while lint, build, or those tests are failing.
