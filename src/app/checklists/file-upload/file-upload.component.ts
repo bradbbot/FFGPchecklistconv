@@ -43,7 +43,7 @@ export class ChecklistFileUploadComponent {
         filePromise
           .then(async (file: File): Promise<void> => {
             if (!this._extensionAllowed(file.name)) {
-              this._snackBar.open('Use a .gplt or .fmd file. Other formats are on the More formats page.', '');
+              this._snackBar.open('Use a .gplt or .fmd file. Other formats are linked from the Credits page.', '');
               return;
             }
             const checklistFile = await parseChecklistFile(file);

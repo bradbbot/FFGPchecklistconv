@@ -1,33 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
+import { screen } from '@testing-library/angular';
 import { DeviceDetectorService } from 'ngx-device-detector';
-import { BehaviorSubject } from 'rxjs';
-import type { Mock } from 'vitest';
-import { DriveSyncState, GoogleDriveStorage } from '../../model/storage/gdrive';
 import { WelcomeComponent } from './welcome.component';
 
 describe('WelcomeComponent', () => {
   let component: WelcomeComponent;
   let fixture: ComponentFixture<WelcomeComponent>;
   let deviceService: DeviceDetectorService;
-  let gdrive: { getState: Mock };
-  let state$: BehaviorSubject<DriveSyncState>;
 
   beforeEach(async () => {
-    gdrive = {
-      getState: vi.fn().mockName('GoogleDriveStorage.getState'),
-    };
-    state$ = new BehaviorSubject<DriveSyncState>(DriveSyncState.DISCONNECTED);
-    gdrive.getState.mockReturnValue(state$);
-
     await TestBed.configureTestingModule({
       imports: [RouterModule.forRoot([])],
-      providers: [
-        {
-          provide: GoogleDriveStorage,
-          useValue: gdrive,
-        },
-      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(WelcomeComponent);
@@ -40,27 +24,16 @@ describe('WelcomeComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  describe('showStorageWarning', () => {
-    it('should show warning when Google Drive is disconnected', async () => {
-      state$.next(DriveSyncState.DISCONNECTED);
-      await fixture.whenStable();
-
-      expect(component.showStorageWarning()).toBe(true);
-    });
-
-    it('should not show warning when Google Drive is in sync', async () => {
-      state$.next(DriveSyncState.IN_SYNC);
-      await fixture.whenStable();
-
-      expect(component.showStorageWarning()).toBe(false);
-    });
-
-    it('should not show warning when Google Drive is syncing', async () => {
-      state$.next(DriveSyncState.SYNCING);
-      await fixture.whenStable();
-
-      expect(component.showStorageWarning()).toBe(false);
-    });
+  it('credits the original EFIS editor', () => {
+    expect(screen.getByRole('heading', { name: 'Credits' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'EFIS editor' })).toHaveAttribute(
+      'href',
+      'https://github.com/rdamazio/efis-editor',
+    );
+    expect(screen.getByRole('link', { name: 'rdamazio.github.io/efis-editor' })).toHaveAttribute(
+      'href',
+      'https://rdamazio.github.io/efis-editor/',
+    );
   });
 
   describe('installUrl', () => {

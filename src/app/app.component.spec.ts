@@ -17,13 +17,15 @@ describe('AppComponent', () => {
     const app = fixture.componentInstance;
 
     expect(app).toBeTruthy();
-    expect(app.title).toEqual('Checklist Converter');
+    expect(app.title).toEqual('Checklist Editor/Convertor for Garmin Pilot and Foreflight');
   });
 
   it('should render the title', () => {
     const toolbar = screen.getByRole('toolbar');
 
     expect(toolbar).toBeVisible();
-    expect(within(toolbar).getByRole('heading', { name: 'Checklist Converter' })).toBeVisible();
+    expect(
+      within(toolbar).getByRole('heading', { name: 'Checklist Editor/Convertor for Garmin Pilot and Foreflight' }),
+    ).toBeVisible();
   });
 });
