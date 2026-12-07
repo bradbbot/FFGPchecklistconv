@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal, Signal } from '@angular/core';
-import { Router, ROUTER_OUTLET_DATA } from '@angular/router';
+import { Router, ROUTER_OUTLET_DATA, RouterLink } from '@angular/router';
 import { saveAs } from 'file-saver';
 import { ChecklistFile, ChecklistFileMetadata } from '../../../gen/ts/checklist';
 import { getFileExtension } from '../../model/formats/abstract-format';
@@ -12,6 +12,7 @@ import { NavData } from '../nav/nav-data';
 
 @Component({
   selector: 'app-convert',
+  imports: [RouterLink],
   templateUrl: './convert.component.html',
   styleUrl: './convert.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,

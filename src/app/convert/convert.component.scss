@@ -239,6 +239,57 @@
   font-size: 0.95rem;
 }
 
+.edit {
+  margin-top: 2.5rem;
+}
+
+.edit h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.edit p {
+  margin: 0;
+  color: #d5d0e4;
+  line-height: 1.5;
+}
+
+.edit .actions {
+  margin-top: 1rem;
+}
+
+.edit .actions a.primary,
+.edit .actions a.secondary {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.edit .actions a.primary,
+.edit .actions a.primary:link,
+.edit .actions a.primary:visited {
+  border: 0;
+  background: #d3bbff;
+  color: #250059;
+}
+
+.edit .actions a.secondary,
+.edit .actions a.secondary:link,
+.edit .actions a.secondary:visited {
+  border: 1px solid #d3bbff;
+  background: transparent;
+  color: #f7edff;
+}
+
+.edit .actions a:focus-visible {
+  outline: 2px solid #f7edff;
+  outline-offset: 3px;
+}
+
 @media (max-width: 36rem) {
   .direction,
   .actions {

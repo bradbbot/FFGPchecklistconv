@@ -10,6 +10,7 @@ import {
   OnDestroy,
   OnInit,
   Signal,
+  signal,
   viewChild,
 } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -28,7 +29,8 @@ import {
   ChecklistItem_Type,
 } from '../../../gen/ts/checklist';
 import { FormatId } from '../../model/formats/format-id';
-import { serializeChecklistFile } from '../../model/formats/format-registry';
+import { FORMAT_REGISTRY, serializeChecklistFile } from '../../model/formats/format-registry';
+import { primaryInputAccept, primaryOutputFormats } from '../../model/formats/primary-formats';
 import { ChecklistStorage } from '../../model/storage/checklist-storage';
 import { GoogleDriveStorage } from '../../model/storage/gdrive';
 import { PreferenceStorage } from '../../model/storage/preference-storage';
@@ -39,6 +41,7 @@ import { ChecklistTreeComponent } from './checklist-tree/checklist-tree.componen
 import { ChecklistCommandBarComponent } from './command-bar/command-bar.component';
 import { ChecklistFileInfoComponent } from './dialogs/file-info/file-info.component';
 import { PrintDialogComponent } from './dialogs/print-dialog/print-dialog.component';
+import { TitleDialogComponent } from './dialogs/title-dialog/title-dialog.component';
 import { UnsavedChangesDialogComponent } from './dialogs/unsaved-changes-dialog/unsaved-changes-dialog.component';
 import { ChecklistFilePickerComponent } from './file-picker/file-picker.component';
 import { ChecklistFileUploadComponent } from './file-upload/file-upload.component';
@@ -84,6 +87,11 @@ export class ChecklistsComponent implements OnInit, AfterViewInit, OnDestroy, Ho
     { secondKey: 'b', typeDescription: 'blank row', type: ChecklistItem_Type.ITEM_SPACE },
   ];
   protected readonly _downloadSpinner = 'download-spinner';
+  protected readonly _allFormats = signal(false);
+  protected readonly _primaryOutputFormats = primaryOutputFormats();
+  protected readonly _allOutputFormats = FORMAT_REGISTRY.getSupportedOutputFormats();
+  protected readonly _primaryInputAccept = primaryInputAccept();
+  protected readonly _allInputExtensions = FORMAT_REGISTRY.getSupportedInputExtensions();
 
   selectedFile?: ChecklistFile;
   readonly tree = viewChild.required<ChecklistTreeComponent>('tree');
@@ -115,7 +123,16 @@ export class ChecklistsComponent implements OnInit, AfterViewInit, OnDestroy, Ho
   ) {}
 
   ngOnInit() {
-    this._navData().routeTitle.set('Checklists');
+    this._navData().routeTitle.set('Editor');
+    this._allFormats.set(this._route.snapshot.queryParamMap.get('formats') === 'all');
+    if (this._route.snapshot.queryParamMap.get('new') === '1' && !this._route.snapshot.fragment) {
+      void this._router.navigate([], {
+        queryParams: { new: null },
+        queryParamsHandling: 'merge',
+        replaceUrl: true,
+      });
+      void this._promptNewFile();
+    }
 
     effect(
       () => {
@@ -498,7 +515,18 @@ export class ChecklistsComponent implements OnInit, AfterViewInit, OnDestroy, Ho
       return;
     }
 
-    await this._router.navigate([], { fragment: this._buildFragment(), onSameUrlNavigation: 'ignore' });
+    await this._router.navigate([], {
+      fragment: this._buildFragment(),
+      queryParamsHandling: 'preserve',
+      onSameUrlNavigation: 'ignore',
+    });
+  }
+
+  private async _promptNewFile(): Promise<void> {
+    const title = await TitleDialogComponent.promptForTitle({ promptType: 'file' }, this._dialog);
+    if (title) {
+      await this.onNewFile(title);
+    }
   }
 
   async onNewFile(fileName: string) {

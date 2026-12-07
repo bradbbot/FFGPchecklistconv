@@ -195,7 +195,7 @@ describe('ChecklistsComponent', () => {
   }
 
   function expectNavData(fileName?: string) {
-    expect(navData.routeTitle()).toEqual('Checklists');
+    expect(navData.routeTitle()).toEqual('Editor');
     expect(navData.fileName()).toEqual(fileName);
   }
 

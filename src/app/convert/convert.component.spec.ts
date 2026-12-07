@@ -19,6 +19,8 @@ describe('ConvertComponent', () => {
     expect(screen.getByRole('radio', { name: 'ForeFlight' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'Garmin Pilot' })).toBeVisible();
     expect(screen.getByLabelText('Checklist file')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'New checklist' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Open the editor' })).toBeVisible();
   });
 
   it('summarizes a ForeFlight checklist for Garmin Pilot', async () => {

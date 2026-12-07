@@ -154,6 +154,8 @@ describe('ChecklistCommandBarComponent', () => {
     const formatButton = await screen.findByRole('menuitem', { name: 'Download as Jeppesen ForeFlight' });
 
     expect(formatButton).toBeVisible();
+    expect(screen.getByRole('menuitem', { name: 'Download as Garmin Pilot™' })).toBeVisible();
+    expect(screen.queryByRole('menuitem', { name: 'Download as Dynon SkyView™ - no wrap' })).not.toBeInTheDocument();
 
     await user.click(formatButton);
 

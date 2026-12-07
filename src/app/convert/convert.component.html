@@ -42,6 +42,15 @@
     </div>
   </div>
 
+  <section class="edit">
+    <h2>Edit a checklist</h2>
+    <p>Write a Garmin Pilot or ForeFlight checklist here, then download it. Files stay in this browser until you do.</p>
+    <div class="actions">
+      <a class="primary" routerLink="/checklists" [queryParams]="{ new: '1' }">New checklist</a>
+      <a class="secondary" routerLink="/checklists">Open the editor</a>
+    </div>
+  </section>
+
   @if (errorMessage()) {
     <p class="error" role="alert">{{ errorMessage() }}</p>
   }
