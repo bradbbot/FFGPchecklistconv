@@ -40,6 +40,13 @@ yarn-error.log
 __screenshots__/
 .vitest-attachments/
 .vitest/
+/playwright-report/
+/blob-report/
+
+# Local secrets and env files
+.env
+.env.*
+!.env.example
 
 # Miscellaneous
 /.angular/cache

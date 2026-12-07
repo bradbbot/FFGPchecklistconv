@@ -1,0 +1,12 @@
+{
+  "name": "FFGP checklist converter",
+  "user": "ubuntu",
+  "install": "bash .cursor/cloud-agent-install.sh",
+  "start": "export PATH=\"$HOME/.nvm/versions/node/$(tr -d '[:space:]' < .nvmrc)/bin:$PATH\"\nexport PORT=4200\nif curl -fsS -o /dev/null --max-time 2 http://127.0.0.1:4200/; then\n  echo \"Angular dev server already listening on port 4200\"\n  exit 0\nfi\nexec npm start -- --host 0.0.0.0 --port 4200\n",
+  "ports": [
+    {
+      "name": "Angular dev server",
+      "port": 4200
+    }
+  ]
+}
