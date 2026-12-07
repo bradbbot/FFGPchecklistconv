@@ -9,7 +9,7 @@ import { NavComponent } from './nav/nav.component';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AppComponent implements OnInit {
-  title = 'EFIS Editor';
+  title = 'Checklist Converter';
 
   constructor(private readonly _matIconRegistry: MatIconRegistry) {}
 

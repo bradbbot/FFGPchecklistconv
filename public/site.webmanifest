@@ -1,7 +1,7 @@
 {
-  "name": "EFIS Editor",
-  "short_name": "EFIS Editor",
-  "description": "Web-based editor for file formats used by modern EFIS avionics systems on aircraft",
+  "name": "Checklist Converter",
+  "short_name": "Checklists",
+  "description": "Convert Garmin Pilot and ForeFlight checklists, then review them in the editor",
   "categories": ["productivity", "travel"],
   "id": "./",
   "scope": "./",
