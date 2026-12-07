@@ -17,7 +17,7 @@ describe('AppComponent', () => {
     const app = fixture.componentInstance;
 
     expect(app).toBeTruthy();
-    expect(app.title).toEqual('Checklist Editor/Convertor for Garmin Pilot and Foreflight');
+    expect(app.title).toEqual('Checklist Editor/Converter for Garmin Pilot and Foreflight');
   });
 
   it('should render the title', () => {
@@ -25,7 +25,7 @@ describe('AppComponent', () => {
 
     expect(toolbar).toBeVisible();
     expect(
-      within(toolbar).getByRole('heading', { name: 'Checklist Editor/Convertor for Garmin Pilot and Foreflight' }),
+      within(toolbar).getByRole('heading', { name: 'Checklist Editor/Converter for Garmin Pilot and Foreflight' }),
     ).toBeVisible();
   });
 });

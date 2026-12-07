@@ -9,7 +9,7 @@ import { NavComponent } from './nav/nav.component';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AppComponent implements OnInit {
-  title = 'Checklist Editor/Convertor for Garmin Pilot and Foreflight';
+  title = 'Checklist Editor/Converter for Garmin Pilot and Foreflight';
 
   constructor(private readonly _matIconRegistry: MatIconRegistry) {}
 
